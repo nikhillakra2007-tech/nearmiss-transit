@@ -1,6 +1,8 @@
 """Causal analysis: hypotheses only — edges are MAY_CONTRIBUTE_TO, never proven facts."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.investigation import CausalEdge, Evidence
 
 

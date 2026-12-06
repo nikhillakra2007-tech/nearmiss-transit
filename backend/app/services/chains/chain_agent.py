@@ -6,7 +6,9 @@ Result is ephemeral (returned, not persisted): no table represents a
 chain recommendation, and inventing persistence would fake the record.
 """
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import AgentOutputRejectedError
 from backend.app.core.logging import get_logger
 from backend.app.db.models.investigation import Evidence

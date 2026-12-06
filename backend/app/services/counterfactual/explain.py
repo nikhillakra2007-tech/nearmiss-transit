@@ -5,12 +5,13 @@ SIMULATION claims must cite the near-miss evidence and never present the
 transformation as an observed fact or a prevented failure.
 """
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.logging import get_logger
 from backend.app.db.models.investigation import Evidence
 from backend.app.services.agent.provider import get_provider
 from backend.app.services.agent.safety import validate_safe_output
-from backend.app.services.counterfactual.lab import simulate_near_miss
 
 log = get_logger("simulation_agent")
 

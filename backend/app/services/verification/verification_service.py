@@ -1,12 +1,15 @@
 """Verification loop: compare before/after metrics → 4 outcomes. Closes the agent loop."""
 from __future__ import annotations
+
 from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.core.logging import get_logger
 from backend.app.db.models.intervention import Intervention
-from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.near_miss import NearMiss
+from backend.app.db.models.transit_event import TransitEvent
 
 log = get_logger("verification_service")
 
@@ -34,9 +37,9 @@ def verify(db: Session, intervention_id: str, baseline_window: tuple, post_windo
     inv = db.get(Intervention, intervention_id)
     if not inv:
         raise EntityNotFoundError(f"intervention {intervention_id} not found")
-    from backend.app.db.models.recommendation import Recommendation
     from backend.app.db.models.investigation import Investigation
     from backend.app.db.models.pattern import Pattern
+    from backend.app.db.models.recommendation import Recommendation
     rec = db.get(Recommendation, inv.recommendation_id)
     route_id = None
     if rec:

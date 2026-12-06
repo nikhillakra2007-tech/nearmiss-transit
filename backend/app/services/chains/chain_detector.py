@@ -7,8 +7,11 @@ wall-clock would collapse replay windows). Same-vehicle pairs are excluded
 strength from occurrence count — NEVER causal confidence, NEVER LLM-scored.
 """
 from __future__ import annotations
+
 from collections import defaultdict
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger
 from backend.app.db.models.investigation import Evidence, Investigation

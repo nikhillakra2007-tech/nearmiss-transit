@@ -1,11 +1,12 @@
 """delay_series micro-fix regression: persisted-only, windowed, ordered, safe, compatible."""
 from fastapi.testclient import TestClient
+
 from backend.app.api.routes.detail import delay_series_for
+from backend.app.db import models  # noqa
 from backend.app.db.base import Base
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.vehicle import Vehicle
 from backend.app.db.session import engine
-from backend.app.db import models  # noqa
 from backend.app.main import app
 from backend.app.services.detection.near_miss_detector import detect_for_vehicle
 from backend.app.services.patterns.pattern_detector import detect_patterns
@@ -48,7 +49,7 @@ def test_series_present_from_persisted_events(db, seed):
 
 def test_empty_series_handled_safely(db, seed):
     from backend.app.db.models.near_miss import NearMiss
-    pats = _chain(db, seed)
+    _chain(db, seed)
     assert delay_series_for(db, db.query(NearMiss).first(), None, None) == []
 
 

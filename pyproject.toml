@@ -31,6 +31,20 @@ asyncio_mode = "auto"
 target-version = "py312"
 line-length = 100
 
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "SIM", "RUF022"]
+# UP042: str+Enum pattern is deliberate for SQLAlchemy column typing
+ignore = ["BLE001", "B008", "UP042", "UP017"]
+# UP017: datetime.UTC is 3.11+; keep timezone.utc so the suite still runs on older interpreters
+# BLE001: broad excepts at service boundaries are deliberate (ingestion must never crash the app)
+# B008: function calls in defaults are the idiomatic FastAPI dependency-injection pattern
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401"]  # package __init__ files intentionally re-export
+"api/index.py" = ["E402"]                      # sets DATABASE_URL before importing the app
+"backend/app/main.py" = ["E402"]               # static-mount bootstrap after app creation
+"backend/app/services/chains/chain_agent.py" = ["E402"]  # logger set up before local imports
+
 [tool.mypy]
 python_version = "3.12"
 ignore_missing_imports = true

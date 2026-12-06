@@ -1,7 +1,9 @@
 """Stage 1 DB guarantees: uniqueness, FK integrity, history preservation, JSON roundtrip."""
 from datetime import datetime, timezone
+
 import pytest
 from sqlalchemy.exc import IntegrityError
+
 from backend.app.db.models.transit_event import TransitEvent
 
 

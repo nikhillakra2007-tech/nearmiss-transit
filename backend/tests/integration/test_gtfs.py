@@ -1,7 +1,14 @@
 from backend.app.services.ingestion.gtfs_parser import parse_fixture_dicts
-from backend.app.services.ingestion.normalizer import normalize
-from backend.tests.fixtures.gtfs_fixtures import (VALID_ROWS, MALFORMED_ROWS, MISSING_TRIP_ROWS, DUPLICATE_ROWS, STALE_ROWS, ALERT_ROWS)
 from backend.app.services.ingestion.ingestion_service import persist_normalized
+from backend.app.services.ingestion.normalizer import normalize
+from backend.tests.fixtures.gtfs_fixtures import (
+    ALERT_ROWS,
+    DUPLICATE_ROWS,
+    MALFORMED_ROWS,
+    MISSING_TRIP_ROWS,
+    STALE_ROWS,
+    VALID_ROWS,
+)
 
 
 def test_valid_normalizes():

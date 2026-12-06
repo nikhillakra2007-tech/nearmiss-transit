@@ -1,15 +1,17 @@
 """Stage 7: intervention honesty + all four verification outcomes."""
 from datetime import datetime, timedelta, timezone
+
+import pytest
+
 from backend.app.core.exceptions import UnsupportedInterventionError
+from backend.app.db.models.vehicle import Vehicle
+from backend.app.services.detection.near_miss_detector import detect_for_vehicle
 from backend.app.services.interventions.intervention_service import request_intervention
-from backend.app.services.recommendations.recommendation_service import create_recommendation
 from backend.app.services.investigation.investigator import open_investigation
 from backend.app.services.patterns.pattern_detector import detect_patterns
+from backend.app.services.recommendations.recommendation_service import create_recommendation
 from backend.app.services.verification.verification_service import verify
-from backend.app.services.detection.near_miss_detector import detect_for_vehicle
 from backend.tests.conftest import add_delay_series
-from backend.app.db.models.vehicle import Vehicle
-import pytest
 
 
 def _chain(db, seed):
@@ -32,8 +34,10 @@ def test_intervention_never_fake_executed(db, seed):
 
 
 def test_unsupported_intervention_rejected(db, seed):
-    from backend.app.services.recommendations.recommendation_service import create_recommendation as cr
     from backend.app.services.investigation.investigator import open_investigation as oi
+    from backend.app.services.recommendations.recommendation_service import (
+        create_recommendation as cr,
+    )
     for v in ("V9",):
         veh = Vehicle(agency_id=seed["agency"].id, external_vehicle_id=v)
         db.add(veh)

@@ -1,7 +1,7 @@
 """V2.1 chain detector boundary conditions — deterministic, exact."""
 from datetime import datetime, timedelta, timezone
+
 from backend.app.db.models.near_miss import NearMiss
-from backend.app.db.models.route import Route
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.vehicle import Vehicle
 from backend.app.services.chains.chain_detector import candidate_pairs, detect_chains
@@ -87,7 +87,7 @@ def test_sparse_evidence_chain_still_returned(db, seed):
     t = datetime.now(timezone.utc)
     _mk(db, seed, "V1", "a", t)
     _mk(db, seed, "V2", "b", t + timedelta(minutes=10))
-    from backend.app.db.models.pattern import Pattern, NearMissPattern
+    from backend.app.db.models.pattern import NearMissPattern, Pattern
     p = Pattern(agency_id=seed["agency"].id, route_id=seed["route"].id, pattern_type="T",
                 title="t", recurrence_count=2, first_seen_at=t, last_seen_at=t, features={})
     db.add(p)

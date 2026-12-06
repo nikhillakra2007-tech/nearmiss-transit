@@ -1,9 +1,12 @@
 """V2.2 endpoints: counterfactual lab, fingerprints, resilience radar."""
 from __future__ import annotations
+
 from datetime import datetime
+
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
 from backend.app.api.deps import get_db
 from backend.app.core.exceptions import NearMissError
 from backend.app.services.counterfactual.explain import explain_simulation

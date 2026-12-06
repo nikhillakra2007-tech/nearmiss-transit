@@ -11,16 +11,17 @@ Usage: python scripts/seed_demo.py
 """
 import os
 import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from datetime import datetime, timedelta, timezone
-from backend.app.db.session import SessionLocal
-from backend.app.db.base import Base
-from backend.app.db.session import engine
+
 from backend.app.db import models  # noqa
+from backend.app.db.base import Base
 from backend.app.db.models.agency import Agency
 from backend.app.db.models.route import Route
-from backend.app.db.models.vehicle import Vehicle
 from backend.app.db.models.transit_event import TransitEvent
+from backend.app.db.models.vehicle import Vehicle
+from backend.app.db.session import SessionLocal, engine
 
 
 def _route(db, agency, ext, short_name=None, long_name=None):

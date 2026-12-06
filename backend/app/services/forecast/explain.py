@@ -4,7 +4,9 @@ FACT/INFERENCE/HYPOTHESIS only — SIMULATION explicitly excluded here.
 Extended bans: will fail, guarantee, unsafe, dangerous, accident.
 """
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import AgentOutputRejectedError
 from backend.app.core.logging import get_logger
 from backend.app.services.agent.provider import get_provider

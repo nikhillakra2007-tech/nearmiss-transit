@@ -1,6 +1,8 @@
 """FastAPI dependencies: DB session + pagination."""
 from __future__ import annotations
+
 from fastapi import Query
+
 from backend.app.db.session import get_session
 
 get_db = get_session

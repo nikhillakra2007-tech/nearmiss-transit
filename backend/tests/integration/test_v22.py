@@ -1,10 +1,16 @@
 """Fingerprint + resilience + V2.2 API + safety tests."""
-from backend.app.services.agent.safety import validate_safe_output
-from backend.app.core.exceptions import AgentOutputRejectedError
-from backend.app.services.fingerprints.engine import (
-    classify, fingerprint_for, peak_bucket, recovery_bucket, similar_patterns,
-    similarity, time_bucket)
 import pytest
+
+from backend.app.core.exceptions import AgentOutputRejectedError
+from backend.app.services.agent.safety import validate_safe_output
+from backend.app.services.fingerprints.engine import (
+    classify,
+    fingerprint_for,
+    peak_bucket,
+    recovery_bucket,
+    similarity,
+    time_bucket,
+)
 
 
 def test_buckets_and_determinism(db, seed):
@@ -35,8 +41,9 @@ def _chain2(db, seed):
 
 def test_fingerprint_and_similar_api(db, seed):
     from fastapi.testclient import TestClient
-    from backend.app.main import app
+
     from backend.app.api.deps import get_db
+    from backend.app.main import app
     pats = _chain2(db, seed)
     fp = fingerprint_for(db, pats[0].id)
     assert set(fp) >= {"canonical_id", "route", "time_bucket", "peak_bucket", "recurrence_strength"}
@@ -69,9 +76,10 @@ def test_resilience_bounds_and_zero_data(db, seed):
 
 def test_simulate_api_and_explain(db, seed):
     from fastapi.testclient import TestClient
-    from backend.app.main import app
+
     from backend.app.api.deps import get_db
     from backend.app.db.models.near_miss import NearMiss
+    from backend.app.main import app
     _chain2(db, seed)
     nm = db.query(NearMiss).first()
     client = TestClient(app)

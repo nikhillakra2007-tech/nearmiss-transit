@@ -6,12 +6,14 @@ ranking with name tiebreak. BEST MODELED INTERVENTION — never a real-world
 guarantee. Recommendation reuses the existing service + PENDING handoff.
 """
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
-from backend.app.core.exceptions import EntityNotFoundError, NearMissError
+
+from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.core.logging import get_logger
-from backend.app.db.models.near_miss import NearMiss
-from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.db.models.investigation import Investigation
+from backend.app.db.models.near_miss import NearMiss
+from backend.app.db.models.pattern import NearMissPattern
 from backend.app.services.agent.provider import get_provider
 from backend.app.services.agent.safety import validate_safe_output
 from backend.app.services.counterfactual.lab import InvalidSimulationError, simulate_near_miss

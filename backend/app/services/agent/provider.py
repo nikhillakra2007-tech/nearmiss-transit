@@ -1,6 +1,5 @@
 """Provider abstraction — replaceable, mock by default. Deterministic facts never from LLM."""
 from __future__ import annotations
-from backend.app.core.config import settings
 
 
 class AgentProvider:
@@ -30,7 +29,6 @@ class MockProvider(AgentProvider):
 
 
 def get_provider(name: str | None = None) -> AgentProvider:
-    pname = (name or settings.LLM_PROVIDER).lower()
     # Future: "groq"/"openai" providers read LLM_API_KEY/LLM_MODEL. Mock default keeps
     # the system functional with no LLM (spec rule 8).
     return MockProvider()

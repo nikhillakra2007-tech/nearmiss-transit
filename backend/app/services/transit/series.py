@@ -1,7 +1,9 @@
 """Observed delay-series builder (moved verbatim from api/routes/detail.py;
 behavior unchanged). Single source for detail endpoint + counterfactual lab."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.transit_event import TransitEvent
 

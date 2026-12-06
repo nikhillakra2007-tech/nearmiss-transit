@@ -1,10 +1,10 @@
-from backend.app.services.ingestion.gtfs_parser import parse_fixture_dicts
-from backend.app.services.ingestion.normalizer import normalize
-from backend.app.services.ingestion.ingestion_service import persist_normalized
-from backend.app.services.detection.near_miss_detector import detect_for_vehicle
-from backend.app.services.patterns.pattern_detector import detect_patterns
-from backend.app.services.investigation.investigator import open_investigation
 from backend.app.services.agent.orchestrator import investigate_with_agent
+from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+from backend.app.services.ingestion.gtfs_parser import parse_fixture_dicts
+from backend.app.services.ingestion.ingestion_service import persist_normalized
+from backend.app.services.ingestion.normalizer import normalize
+from backend.app.services.investigation.investigator import open_investigation
+from backend.app.services.patterns.pattern_detector import detect_patterns
 from backend.tests.conftest import add_delay_series
 
 
@@ -30,7 +30,6 @@ def test_plain_delay_is_not_near_miss(db, seed):
 
 def test_end_to_end_pattern_investigation_agent(db, seed):
     from backend.app.db.models.vehicle import Vehicle
-    from backend.app.db.models.agency import Agency
     for v in ("V1", "V2", "V3"):
         veh = db.query(Vehicle).filter_by(external_vehicle_id=v).first()
         if not veh:

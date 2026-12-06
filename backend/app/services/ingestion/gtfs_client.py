@@ -1,7 +1,10 @@
 """GTFS-RT HTTP client: timeout, retry with backoff, validation."""
 from __future__ import annotations
+
 import asyncio
+
 import httpx
+
 from backend.app.core.config import settings
 from backend.app.core.exceptions import FeedUnavailableError
 from backend.app.core.logging import get_logger
@@ -25,7 +28,7 @@ async def fetch_feed(url: str | None = None, api_key: str | None = None, timeout
             async with httpx.AsyncClient(timeout=timeout) as client:
                 resp = await client.get(target, headers=headers)
                 resp.raise_for_status()
-                log.info("feed_fetch_completed bytes=%d" % len(resp.content))
+                log.info(f"feed_fetch_completed bytes={len(resp.content)}")
                 return resp.content
         except Exception as exc:
             last_exc = exc

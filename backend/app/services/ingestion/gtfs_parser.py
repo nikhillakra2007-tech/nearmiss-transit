@@ -1,6 +1,8 @@
 """GTFS-RT protobuf parser → plain dicts. Never crashes whole cycle on one bad entity."""
 from __future__ import annotations
+
 from datetime import datetime, timezone
+
 from backend.app.core.exceptions import FeedParseError
 from backend.app.core.logging import get_logger
 

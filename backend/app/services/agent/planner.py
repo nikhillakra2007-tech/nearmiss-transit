@@ -1,5 +1,6 @@
 """Structured-output validation: reject hallucinated evidence IDs + malformed claims."""
 from __future__ import annotations
+
 from backend.app.core.exceptions import AgentOutputRejectedError
 
 # V2.2 additive: SIMULATION claims describe hypothetical transformations

@@ -4,7 +4,9 @@ Applies to chain + simulation explanations. Banned language covers causal
 certainty, guaranteed prevention, and safety/failure-probability claims.
 """
 from __future__ import annotations
+
 import re
+
 from backend.app.core.exceptions import AgentOutputRejectedError
 from backend.app.services.agent.planner import validate_agent_output
 

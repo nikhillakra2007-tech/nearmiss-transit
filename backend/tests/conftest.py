@@ -1,17 +1,20 @@
 """Pytest fixtures: file SQLite DB, seeded agency/route/vehicle + demo event series."""
 from __future__ import annotations
+
 import os
 import tempfile
 from datetime import datetime, timedelta, timezone
+
 import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from backend.app.db.base import Base
+
 from backend.app.db import models  # noqa
+from backend.app.db.base import Base
 from backend.app.db.models.agency import Agency
 from backend.app.db.models.route import Route
-from backend.app.db.models.vehicle import Vehicle
 from backend.app.db.models.transit_event import TransitEvent
+from backend.app.db.models.vehicle import Vehicle
 
 
 @pytest.fixture()
@@ -24,10 +27,9 @@ def db():
     session = Session()
     yield session
     session.close()
-    try:
+    import contextlib
+    with contextlib.suppress(OSError):
         os.remove(path)
-    except OSError:
-        pass
 
 
 @pytest.fixture()

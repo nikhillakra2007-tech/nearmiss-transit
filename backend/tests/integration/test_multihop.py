@@ -1,5 +1,6 @@
 """Multi-hop domino tests: 2/3-hop, depth, cycles, order, evidence, boundaries."""
 from datetime import datetime, timedelta, timezone
+
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.route import Route
 from backend.app.db.models.transit_event import TransitEvent
@@ -39,10 +40,9 @@ def _mk(db, seed, vext, dext, at, rext="42"):
 
 
 def _evidence_all(db, seed):
-    from datetime import timezone as _tz
-    from backend.app.db.models.investigation import Investigation, Evidence
+    from backend.app.db.models.investigation import Evidence, Investigation
     from backend.app.db.models.pattern import Pattern
-    t = datetime.now(_tz.utc)
+    t = datetime.now(timezone.utc)
     p = Pattern(agency_id=seed["agency"].id, route_id=seed["route"].id, pattern_type="T",
                 title="t", recurrence_count=1, first_seen_at=t, last_seen_at=t, features={})
     db.add(p)
@@ -114,7 +114,7 @@ def test_missing_evidence_excluded_and_strength(db, seed):
                 title="t", recurrence_count=2, first_seen_at=t, last_seen_at=t, features={})
     db.add(p)
     db.commit()
-    from backend.app.db.models.investigation import Investigation, Evidence
+    from backend.app.db.models.investigation import Evidence, Investigation
     inv = Investigation(pattern_id=p.id, status="OPEN")
     db.add(inv)
     db.commit()

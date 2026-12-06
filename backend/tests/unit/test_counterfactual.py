@@ -1,5 +1,6 @@
 """Counterfactual lab tests (§21 plan, compact)."""
 import pytest
+
 from backend.app.services.counterfactual.lab import InvalidSimulationError, simulate
 
 SERIES = [{"timestamp": f"2026-01-01T08:{m:02d}:00", "delay_minutes": d}

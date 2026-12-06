@@ -1,6 +1,6 @@
 """Forecast tests: signals, bands, leakage, determinism, adversarial (§P2 plan)."""
 from datetime import datetime, timedelta, timezone
-import pytest
+
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.vehicle import Vehicle
 from backend.app.services.forecast.engine import forecast_pattern
@@ -23,8 +23,8 @@ def _route_events(db, seed, delays, start, step_min=5, tag="f"):
 
 
 def _nm_at(db, seed, vext, delays, start_ago_min):
-    from backend.tests.conftest import add_delay_series
     from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.tests.conftest import add_delay_series
     veh = db.query(Vehicle).filter_by(external_vehicle_id=vext).first() or Vehicle(agency_id=seed["agency"].id, external_vehicle_id=vext)
     db.add(veh)
     db.commit()
@@ -89,11 +89,12 @@ def test_bands_status_and_missing_signals(db, seed):
 
 def test_nonexistent_and_bad_at_and_explain(db, seed):
     from fastapi.testclient import TestClient
-    from backend.app.main import app
+
     from backend.app.api.deps import get_db
+    from backend.app.db import models  # noqa
     from backend.app.db.base import Base
     from backend.app.db.session import engine
-    from backend.app.db import models  # noqa
+    from backend.app.main import app
     Base.metadata.create_all(bind=engine)
     client = TestClient(app)
     app.dependency_overrides[get_db] = lambda: db

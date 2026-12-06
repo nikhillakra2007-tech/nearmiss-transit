@@ -11,8 +11,11 @@ Language: historical replay using observed data. Not a claim of future
 prediction accuracy; the system did not predict the recorded near-miss.
 """
 from __future__ import annotations
+
 from datetime import datetime, timedelta, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.core.logging import get_logger
 from backend.app.db.models.near_miss import NearMiss

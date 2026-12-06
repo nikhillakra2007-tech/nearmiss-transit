@@ -1,6 +1,8 @@
 """Orchestrator: build bundle → provider → validate → persist summary/recommendation."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.logging import get_logger
 from backend.app.db.models.investigation import Evidence
 from backend.app.db.models.pattern import Pattern
@@ -15,7 +17,7 @@ log = get_logger("orchestrator")
 
 def investigate_with_agent(db: Session, investigation_id: str, pattern_id: str) -> dict:
     from backend.app.db.models.investigation import Investigation
-    inv = db.get(Investigation, investigation_id)
+    db.get(Investigation, investigation_id)
     pattern = db.get(Pattern, pattern_id)
     evs = db.query(Evidence).filter_by(investigation_id=investigation_id).all()
     bundle = {"pattern": T.get_pattern(db, pattern_id),

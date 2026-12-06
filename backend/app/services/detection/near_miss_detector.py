@@ -4,15 +4,18 @@ A plain 'delay > X' is NOT a near-miss. Requires all four:
 3. recovery before cancellation/failure, 4. operational significance.
 """
 from __future__ import annotations
+
 from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.transit_event import TransitEvent
-from backend.app.services.detection.recovery_detector import detect_recovery
 from backend.app.services.detection.confidence import confidence as conf_score
-from backend.app.services.transit.baseline import median_baseline, is_deviation
+from backend.app.services.detection.recovery_detector import detect_recovery
+from backend.app.services.transit.baseline import is_deviation, median_baseline
 
 log = get_logger("near_miss_detector")
 

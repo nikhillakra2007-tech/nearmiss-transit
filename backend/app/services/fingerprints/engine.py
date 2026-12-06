@@ -5,13 +5,14 @@ configured constants, not learned. Output language: OPERATIONAL SIGNATURE
 SIMILARITY — never root cause, never confidence.
 """
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.db.models.route import Route
-from backend.app.services.chains.chain_detector import pattern_chains
-from backend.app.services.chains.chain_detector import strength_of
+from backend.app.services.chains.chain_detector import pattern_chains, strength_of
 
 WEIGHTS = {"route": 20, "type": 20, "time": 15, "peak": 15, "recovery": 15,
            "recurrence": 10, "chain": 5}
