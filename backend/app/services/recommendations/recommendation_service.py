@@ -1,6 +1,8 @@
 """Grounded recommendations — evidence-linked, no overclaiming ('review', not 'fix')."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.logging import get_logger
 from backend.app.db.models.recommendation import Recommendation
 

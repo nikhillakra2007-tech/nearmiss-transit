@@ -1,13 +1,16 @@
 """Investigation lifecycle: pattern → OPEN (idempotent) → evidence → agent → COMPLETED."""
 from __future__ import annotations
+
 from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import EntityNotFoundError, InvestigationError
 from backend.app.core.logging import get_logger
 from backend.app.db.models.investigation import Investigation
 from backend.app.db.models.pattern import Pattern
-from backend.app.services.investigation.evidence_builder import build_evidence
 from backend.app.services.investigation.causal_analysis import propose_edges
+from backend.app.services.investigation.evidence_builder import build_evidence
 
 log = get_logger("investigator")
 

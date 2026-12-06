@@ -1,6 +1,8 @@
 """State reconstruction: OBSERVED vs DERIVED vs INFERENCE vs COUNTERFACTUAL."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.transit_event import TransitEvent
 
 

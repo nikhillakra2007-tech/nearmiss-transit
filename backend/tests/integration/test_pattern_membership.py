@@ -1,9 +1,9 @@
 """V2 regression: late-arriving near-misses join existing patterns (link sync)."""
-from backend.app.db.models.pattern import NearMissPattern, Pattern
-from backend.app.services.patterns.pattern_detector import detect_patterns
-from backend.tests.conftest import add_delay_series
+from backend.app.db.models.pattern import NearMissPattern
 from backend.app.db.models.vehicle import Vehicle
 from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+from backend.app.services.patterns.pattern_detector import detect_patterns
+from backend.tests.conftest import add_delay_series
 
 
 def test_late_members_linked_on_redetection(db, seed):

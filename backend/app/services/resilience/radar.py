@@ -6,10 +6,11 @@ INSUFFICIENT_DATA (absence of incidents is not resilience). Language:
 operational resilience indicator — never safety/accident/failure-probability.
 """
 from __future__ import annotations
-from collections import defaultdict
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.near_miss import NearMiss
-from backend.app.db.models.pattern import NearMissPattern, Pattern
+from backend.app.db.models.pattern import Pattern
 from backend.app.db.models.route import Route
 from backend.app.services.chains.chain_detector import candidate_pairs
 

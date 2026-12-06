@@ -1,7 +1,9 @@
 from __future__ import annotations
+
 from sqlalchemy import DateTime, Float, ForeignKey, Index, String, func
 from sqlalchemy.orm import Mapped, mapped_column
-from backend.app.db.base import JSONVariant, Base, new_uuid
+
+from backend.app.db.base import Base, JSONVariant, new_uuid
 
 
 class Investigation(Base):

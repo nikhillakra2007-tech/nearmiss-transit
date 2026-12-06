@@ -6,6 +6,7 @@
 
 <br/>
 
+[![CI](https://github.com/nikhillakra2007-tech/nearmiss-transit/actions/workflows/ci.yml/badge.svg)](https://github.com/nikhillakra2007-tech/nearmiss-transit/actions/workflows/ci.yml)
 [![Live Production](https://img.shields.io/badge/🚀_LIVE_PRODUCTION-nearmiss--transit.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://nearmiss-transit.vercel.app)
 [![Surveillance Workspace](https://img.shields.io/badge/🛰️_SURVEILLANCE_WORKSPACE-Open_Dashboard-10b981?style=for-the-badge&logo=google-cloud&logoColor=white)](https://nearmiss-transit.vercel.app/workspace)
 [![API Documentation](https://img.shields.io/badge/📑_API_DOCS-Swagger_OpenAPI-0284c7?style=for-the-badge&logo=fastapi&logoColor=white)](https://nearmiss-transit.vercel.app/docs)
@@ -146,6 +147,13 @@ python -m venv .venv
 source .venv/bin/activate
 
 pip install -r requirements.txt
+```
+
+### Checks
+
+```bash
+ruff check .                        # lint (config in pyproject.toml)
+python -m pytest backend/tests -q   # 115 integration + unit tests
 ```
 
 ### 2. Seed Demo Transit Telemetry (Optional)

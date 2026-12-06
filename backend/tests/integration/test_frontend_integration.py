@@ -1,8 +1,9 @@
 """Stage 10: frontend served + detail chain renders from live API."""
 from fastapi.testclient import TestClient
+
+from backend.app.db import models  # noqa
 from backend.app.db.base import Base
 from backend.app.db.session import engine
-from backend.app.db import models  # noqa
 from backend.app.main import app
 
 Base.metadata.create_all(bind=engine)
@@ -22,12 +23,12 @@ def test_detail_chain_empty_ok():
 
 
 def test_detail_chain_with_data(db, seed):
-    from backend.tests.conftest import add_delay_series
-    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
-    from backend.app.services.patterns.pattern_detector import detect_patterns
-    from backend.app.services.investigation.investigator import open_investigation
-    from backend.app.services.agent.orchestrator import investigate_with_agent
     from backend.app.db.models.vehicle import Vehicle
+    from backend.app.services.agent.orchestrator import investigate_with_agent
+    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.app.services.investigation.investigator import open_investigation
+    from backend.app.services.patterns.pattern_detector import detect_patterns
+    from backend.tests.conftest import add_delay_series
     for v in ("V1", "V2"):
         veh = db.query(Vehicle).filter_by(external_vehicle_id=v).first() or Vehicle(agency_id=seed["agency"].id, external_vehicle_id=v)
         db.add(veh)

@@ -1,7 +1,8 @@
 """Initial schema — all 15 entities (revision 0001)."""
 from __future__ import annotations
-from alembic import op
+
 import sqlalchemy as sa
+from alembic import op
 from sqlalchemy.dialects.postgresql import JSONB
 
 revision = "0001_initial"
@@ -15,7 +16,7 @@ JSONB_COL = sa.JSON().with_variant(JSONB(), "postgresql")
 def upgrade():
     op.create_table("agencies", sa.Column("id", sa.String(36), primary_key=True),
                     sa.Column("external_id", sa.String(128), unique=True, index=True),
-                    sa.Column("name", sa.String(256)), sa.Column("timezone", sa.String(64), server_default="UTC"),
+                    sa.Column("name", sa.String(256)), sa.Column("timezone", sa.String(64), server_default="timezone.utc"),
                     sa.Column("source_url", sa.String(512), nullable=True),
                     sa.Column("gtfs_static_url", sa.String(512), nullable=True),
                     sa.Column("gtfs_realtime_url", sa.String(512), nullable=True),
@@ -28,7 +29,7 @@ def upgrade():
     ]:
         op.create_table(tbl, sa.Column("id", sa.String(36), primary_key=True),
                         *[sa.Column(c, sa.String(128 if 'external' in c or c.endswith('_id') else 256),
-                                    sa.ForeignKey(fk) if fk else None, index=True if c.endswith('_id') else False)
+                                    sa.ForeignKey(fk) if fk else None, index=c.endswith('_id'))
                           for c, fk in cols],
                         sa.Column("latitude", sa.Float(), nullable=True) if tbl == "stops" else sa.Column("x", sa.String(1), nullable=True),
                         sa.Column("longitude", sa.Float(), nullable=True) if tbl == "stops" else sa.Column("y", sa.String(1), nullable=True),

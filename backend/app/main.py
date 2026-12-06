@@ -1,26 +1,29 @@
 """FastAPI entrypoint — modular monolith, /api/v1, typed errors, no stack leaks."""
 from __future__ import annotations
+
+from datetime import datetime, timezone
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from backend.app.api.routes import health, resources, detail, chains, v22
 from backend.app.api.deps import get_db
+from backend.app.api.routes import chains, detail, health, resources, v22
 from backend.app.core.config import settings
 from backend.app.core.exceptions import NearMissError
 from backend.app.core.logging import get_logger, setup_logging
 from backend.app.core.security import ALLOWED_ORIGINS
+from backend.app.db import models  # noqa: F401 (register models)
 from backend.app.db import session as session_mod
 from backend.app.db.base import Base
-from backend.app.db import models  # noqa: F401 (register models)
 from backend.app.services.ingestion.gtfs_client import fetch_feed
 from backend.app.services.ingestion.gtfs_parser import parse_feed, parse_fixture_dicts
-from backend.app.services.ingestion.normalizer import normalize
 from backend.app.services.ingestion.ingestion_service import persist_normalized
-from backend.app.services.investigation.investigator import open_investigation
+from backend.app.services.ingestion.normalizer import normalize
 from backend.app.services.interventions.intervention_service import request_intervention
+from backend.app.services.investigation.investigator import open_investigation
 
 setup_logging(settings.LOG_LEVEL)
 log = get_logger("main")
@@ -120,6 +123,7 @@ async def run_ingestion(body: IngestIn):
 @app.get("/")
 def root():
     from pathlib import Path
+
     from fastapi.responses import FileResponse
     index = Path(__file__).resolve().parents[2] / "frontend" / "index.html"
     if index.exists():
@@ -130,6 +134,7 @@ def root():
 @app.get("/app.js")
 def app_js():
     from pathlib import Path
+
     from fastapi.responses import FileResponse
     return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "app.js")
 
@@ -137,6 +142,7 @@ def app_js():
 @app.get("/styles.css")
 def styles_css():
     from pathlib import Path
+
     from fastapi.responses import FileResponse
     return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "styles.css")
 
@@ -144,11 +150,13 @@ def styles_css():
 @app.get("/workspace")
 def workspace():
     from pathlib import Path
+
     from fastapi.responses import FileResponse
     return FileResponse(Path(__file__).resolve().parents[2] / "frontend" / "workspace.html")
 
 
 from pathlib import Path
+
 from fastapi.staticfiles import StaticFiles
 
 _frontend_dir = Path(__file__).resolve().parents[2] / "frontend"

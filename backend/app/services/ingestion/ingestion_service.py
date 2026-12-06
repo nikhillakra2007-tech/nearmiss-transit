@@ -1,13 +1,15 @@
 """Idempotent ingestion: same feed twice → no duplicate logical events."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.logging import get_logger
 from backend.app.db.models.agency import Agency
 from backend.app.db.models.route import Route
-from backend.app.db.models.trip import Trip
-from backend.app.db.models.vehicle import Vehicle
 from backend.app.db.models.stop import Stop
 from backend.app.db.models.transit_event import TransitEvent
+from backend.app.db.models.trip import Trip
+from backend.app.db.models.vehicle import Vehicle
 from backend.app.services.ingestion.normalizer import NormalizedTransitEvent
 
 log = get_logger("ingestion_service")

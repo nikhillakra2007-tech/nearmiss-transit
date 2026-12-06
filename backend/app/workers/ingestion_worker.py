@@ -1,14 +1,17 @@
 """Lightweight asyncio worker loops (no Celery). Each independently testable + idempotent."""
 from __future__ import annotations
+
 import asyncio
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger
 from backend.app.db.session import SessionLocal
 from backend.app.services.ingestion.gtfs_client import fetch_feed
 from backend.app.services.ingestion.gtfs_parser import parse_feed
-from backend.app.services.ingestion.normalizer import normalize
 from backend.app.services.ingestion.ingestion_service import persist_normalized
+from backend.app.services.ingestion.normalizer import normalize
 
 log = get_logger("ingestion_worker")
 

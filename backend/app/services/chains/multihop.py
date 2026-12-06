@@ -7,15 +7,21 @@ route sequence; strength via strength_of; chains without any evidence excluded.
 Stateless and deterministic.
 """
 from __future__ import annotations
+
 from collections import defaultdict
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.config import settings
 from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.core.logging import get_logger
-from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.services.chains.chain_detector import (
-    _start_time, candidate_pairs, evidence_for_nm, strength_of)
+    _start_time,
+    candidate_pairs,
+    evidence_for_nm,
+    strength_of,
+)
 
 log = get_logger("multihop")
 

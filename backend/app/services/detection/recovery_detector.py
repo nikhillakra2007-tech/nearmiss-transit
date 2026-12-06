@@ -2,7 +2,6 @@
 Input: ordered [(timestamp, delay)] series. Returns peak/start/recovery stats.
 """
 from __future__ import annotations
-from datetime import datetime
 
 
 def detect_recovery(series: list[tuple], abnormal_floor: float = 600.0, recovery_ceiling: float = 300.0) -> dict | None:

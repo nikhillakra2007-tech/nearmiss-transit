@@ -4,6 +4,7 @@ median; spread = MAD*1.4826; deviation if |delay − median| > sigma*spread and
 delay > NEAR_MISS_THRESHOLD floor. Documented in docs/architecture + ADR-003.
 """
 from __future__ import annotations
+
 import statistics
 
 

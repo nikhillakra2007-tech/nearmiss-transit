@@ -1,5 +1,6 @@
 """Stage 6 adversarial agent tests: hallucinations, injection, outage, malformed I/O."""
 import pytest
+
 from backend.app.core.exceptions import AgentOutputRejectedError, AgentProviderError
 from backend.app.services.agent.planner import validate_agent_output
 from backend.app.services.agent.provider import MockProvider
@@ -47,11 +48,11 @@ def test_prompt_injection_in_feed_text_is_data():
 
 def test_llm_unavailable_keeps_pipeline_alive(db, seed):
     """Provider failure must not break ingest→detect→pattern→evidence storage."""
-    from backend.tests.conftest import add_delay_series
+    from backend.app.db.models.vehicle import Vehicle
     from backend.app.services.detection.near_miss_detector import detect_for_vehicle
     from backend.app.services.investigation.investigator import open_investigation
     from backend.app.services.patterns.pattern_detector import detect_patterns
-    from backend.app.db.models.vehicle import Vehicle
+    from backend.tests.conftest import add_delay_series
     for v in ("V1", "V2"):
         veh = db.query(Vehicle).filter_by(external_vehicle_id=v).first() or Vehicle(agency_id=seed["agency"].id, external_vehicle_id=v)
         db.add(veh)

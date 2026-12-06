@@ -1,11 +1,12 @@
 """Agent tools — the ONLY way the agent touches data (no direct DB)."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern, Pattern
-from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.service_alert import ServiceAlert
-from backend.app.db.models.investigation import Evidence
+from backend.app.db.models.transit_event import TransitEvent
 
 
 def get_pattern(db: Session, pattern_id: str) -> dict | None:
@@ -16,8 +17,8 @@ def get_pattern(db: Session, pattern_id: str) -> dict | None:
 def get_near_misses(db: Session, pattern_id: str) -> list[dict]:
     links = db.query(NearMissPattern).filter_by(pattern_id=pattern_id).all()
     out = []
-    for l in links:
-        nm = db.get(NearMiss, l.near_miss_id)
+    for link in links:
+        nm = db.get(NearMiss, link.near_miss_id)
         if nm:
             out.append({"id": nm.id, "type": nm.near_miss_type, "peak": (nm.abnormal_value or {}).get("peak_delay")})
     return out
@@ -25,7 +26,7 @@ def get_near_misses(db: Session, pattern_id: str) -> list[dict]:
 
 def get_event_timeline(db: Session, pattern_id: str) -> list[dict]:
     out = []
-    for nm in [db.get(NearMiss, l.near_miss_id) for l in db.query(NearMissPattern).filter_by(pattern_id=pattern_id).all()]:
+    for nm in [db.get(NearMiss, link.near_miss_id) for link in db.query(NearMissPattern).filter_by(pattern_id=pattern_id).all()]:
         if nm and nm.start_event_id:
             e = db.get(TransitEvent, nm.start_event_id)
             if e:

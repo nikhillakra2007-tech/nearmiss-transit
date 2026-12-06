@@ -21,8 +21,8 @@ BANNED_WORDS = [r"\bcause\b", r"\bcauses\b", r"\bcaused\b", r"\bguaranteed\b"]
 
 
 def _nm(db, seed, vext, delays, ago):
-    from backend.tests.conftest import add_delay_series
     from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.tests.conftest import add_delay_series
     veh = Vehicle(agency_id=seed["agency"].id, external_vehicle_id=vext)
     db.add(veh)
     db.commit()
@@ -52,9 +52,9 @@ def _heavy(db, seed):
     rt17 = Route(agency_id=seed["agency"].id, external_route_id="17", short_name="17")
     db.add(rt17)
     db.commit()
-    from backend.tests.conftest import add_delay_series
-    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
     from backend.app.db.models.vehicle import Vehicle as _V
+    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.tests.conftest import add_delay_series
     for k, ago in enumerate([500, 400]):
         veh = _V(agency_id=seed["agency"].id, external_vehicle_id=f"HO{k}")
         db.add(veh)

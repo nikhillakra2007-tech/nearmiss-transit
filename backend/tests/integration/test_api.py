@@ -1,7 +1,8 @@
 from fastapi.testclient import TestClient
+
+from backend.app.db import models  # noqa (register tables)
 from backend.app.db.base import Base
 from backend.app.db.session import engine
-from backend.app.db import models  # noqa (register tables)
 from backend.app.main import app
 
 Base.metadata.create_all(bind=engine)
@@ -15,6 +16,11 @@ def test_health():
 
 def test_ingestion_demo_mode():
     r = client.post("/api/v1/ingestion/run", json={"agency_external_id": "demo", "demo_rows": []})
+    assert r.status_code == 200 and r.json()["mode"] == "DEMO/REPLAY"
+
+
+def test_ingestion_simulate_cycle():
+    r = client.post("/api/v1/ingestion/run", json={"agency_external_id": "demo", "simulate_cycle": True})
     assert r.status_code == 200 and r.json()["mode"] == "DEMO/REPLAY"
 
 

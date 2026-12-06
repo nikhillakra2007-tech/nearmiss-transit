@@ -1,12 +1,14 @@
 """Chain detail endpoints: pattern → members → investigation → evidence →
 recommendation → intervention → verification. Powers frontend slices 3-7."""
 from __future__ import annotations
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
 from backend.app.api.deps import get_db
 from backend.app.api.routes.resources import serialize
-from backend.app.db.models.investigation import Evidence, Investigation
 from backend.app.db.models.intervention import Intervention
+from backend.app.db.models.investigation import Evidence, Investigation
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.db.models.recommendation import Recommendation

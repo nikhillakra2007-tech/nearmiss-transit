@@ -4,10 +4,13 @@ Allow-listed scenarios only; no formulas, no code execution, no invented
 points. Statuses: SIMULATED | INSUFFICIENT_DATA | INSUFFICIENT_SIMULATION_RESOLUTION.
 """
 from __future__ import annotations
+
 import math
 from datetime import datetime, timedelta
+
 from sqlalchemy.orm import Session
-from backend.app.core.exceptions import InvalidTransitEventError, NearMissError
+
+from backend.app.core.exceptions import NearMissError
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.services.transit.series import delay_series_for

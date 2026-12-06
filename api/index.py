@@ -1,6 +1,6 @@
 import os
-import sys
 import shutil
+import sys
 from pathlib import Path
 
 # Add project root to sys.path so 'backend' and 'scripts' packages are resolvable on Vercel
@@ -28,9 +28,8 @@ if os.environ.get("VERCEL"):
 
     os.environ["DATABASE_URL"] = "sqlite:////tmp/nearmiss.db"
 
-from backend.app.main import app
-from backend.app.db.session import SessionLocal
 from backend.app.db.models.pattern import Pattern
+from backend.app.db.session import SessionLocal
 
 # Auto-prep demo data if database is empty on cold start
 try:

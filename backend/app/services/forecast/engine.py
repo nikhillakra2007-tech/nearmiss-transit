@@ -7,15 +7,18 @@ observed_at <= evaluated_at: no future leakage by construction. Bands
 calibrated probabilities. Language: emerging operational stress only.
 """
 from __future__ import annotations
+
 from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.exceptions import EntityNotFoundError
 from backend.app.core.logging import get_logger
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.services.chains.chain_detector import evidence_for_nm, pattern_chains
-from backend.app.services.fingerprints.engine import fingerprint_for, similar_patterns
+from backend.app.services.fingerprints.engine import fingerprint_for
 from backend.app.services.transit.baseline import median_baseline
 
 log = get_logger("forecast")
@@ -151,7 +154,6 @@ def forecast_pattern(db: Session, pattern_id: str, at=None) -> dict:
         span = (_naive(at) - t0).total_seconds()
         if span > 0:
             cut = t0.timestamp() + span * 3 / 4
-            import datetime as _dt
             recent = sum(1 for _, st in members if _naive(st).timestamp() >= cut)
             sigs.append(_sig("RECENT_STRESS", recent / len(members) * 100.0,
                              f"{recent} of {len(members)} near-misses in the recent quarter", alleV))

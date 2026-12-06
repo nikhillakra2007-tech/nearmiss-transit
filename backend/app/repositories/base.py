@@ -1,5 +1,6 @@
 """Generic repository helpers (parameterized SQLAlchemy only, no raw SQL)."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
 
 

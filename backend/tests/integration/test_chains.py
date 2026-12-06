@@ -1,11 +1,11 @@
 """Domino detector unit + integration tests (15 required behaviors)."""
-from datetime import datetime, timedelta, timezone
 import pytest
+
 from backend.app.core.exceptions import AgentOutputRejectedError
-from backend.app.services.chains.chain_agent import validate_chain_output
-from backend.app.services.chains.chain_detector import detect_chains, pattern_chains, strength_of
-from backend.tests.conftest import add_delay_series
 from backend.app.db.models.vehicle import Vehicle
+from backend.app.services.chains.chain_agent import validate_chain_output
+from backend.app.services.chains.chain_detector import detect_chains, strength_of
+from backend.tests.conftest import add_delay_series
 
 
 def _nm(db, seed, vehicle_ext, delays, start_ago_min):
@@ -34,7 +34,7 @@ def test_unrelated_far_apart_no_chain(db, seed):
 
 def test_temporal_candidate_and_ordering(db, seed):
     a = _nm(db, seed, "V1", [300, 800, 1200, 900, 400, 200], 90)
-    b = _nm(db, seed, "V2", [300, 800, 1200, 900, 400, 200], 60)
+    _nm(db, seed, "V2", [300, 800, 1200, 900, 400, 200], 60)
     chains = detect_chains(db, seed["agency"].id, window_minutes=120)
     assert len(chains) == 1 and chains[0]["occurrences"] == 1
     assert chains[0]["strength"] == "OBSERVED_ONCE"
@@ -91,10 +91,11 @@ def test_chain_output_rejects_causal_certainty_and_bad_ids():
 
 def test_pattern_chains_api_shapes(db, seed):
     from fastapi.testclient import TestClient
-    from backend.app.main import app
+
+    from backend.app.db import models  # noqa
     from backend.app.db.base import Base
     from backend.app.db.session import engine
-    from backend.app.db import models  # noqa
+    from backend.app.main import app
     from backend.app.services.patterns.pattern_detector import detect_patterns
     Base.metadata.create_all(bind=engine)
     client = TestClient(app)

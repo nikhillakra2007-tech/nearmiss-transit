@@ -1,5 +1,6 @@
 """Normalizer: GTFS dicts → NormalizedTransitEvent (protobuf never leaks further)."""
 from __future__ import annotations
+
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 

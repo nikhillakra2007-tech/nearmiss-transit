@@ -1,12 +1,14 @@
 """Deterministic pattern detector: group near-misses, persist patterns idempotently."""
 from __future__ import annotations
+
 from collections import defaultdict
-from datetime import datetime, timezone
+
 from sqlalchemy.orm import Session
+
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger
 from backend.app.db.models.near_miss import NearMiss
-from backend.app.db.models.pattern import Pattern, NearMissPattern
+from backend.app.db.models.pattern import NearMissPattern, Pattern
 from backend.app.services.patterns.recurrence import recurrence_key
 
 log = get_logger("pattern_detector")

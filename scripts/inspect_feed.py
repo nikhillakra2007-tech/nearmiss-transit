@@ -3,6 +3,7 @@ Usage: python scripts/inspect_feed.py --url <feed> [--api-key KEY]"""
 import argparse
 import asyncio
 import sys
+
 sys.path.insert(0, ".")
 from backend.app.services.ingestion.gtfs_client import fetch_feed
 from backend.app.services.ingestion.gtfs_parser import parse_feed

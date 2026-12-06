@@ -1,13 +1,14 @@
 """Sandbox tests: ranking, ties, validation, recommend+handoff, explain."""
-from backend.app.services.sandbox.compare import compare, explain_ranking, recommend_best
-from backend.app.services.counterfactual.lab import InvalidSimulationError
 import pytest
+
+from backend.app.services.counterfactual.lab import InvalidSimulationError
+from backend.app.services.sandbox.compare import compare, explain_ranking, recommend_best
 
 
 def _nm(db, seed):
     from backend.app.db.models.vehicle import Vehicle
-    from backend.tests.conftest import add_delay_series
     from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.tests.conftest import add_delay_series
     veh = db.query(Vehicle).filter_by(external_vehicle_id="V1").first()
     add_delay_series(db, {"agency": seed["agency"], "route": seed["route"], "vehicle": veh},
                      [300, 800, 1200, 900, 400, 200])
@@ -47,13 +48,13 @@ def test_invalid_and_insufficient(db, seed):
 
 
 def test_recommend_handoff_and_explain(db, seed):
-    from backend.app.services.patterns.pattern_detector import detect_patterns
     from backend.app.services.investigation.investigator import open_investigation
+    from backend.app.services.patterns.pattern_detector import detect_patterns
     nm = _nm(db, seed)
     _nm2 = None
     from backend.app.db.models.vehicle import Vehicle
-    from backend.tests.conftest import add_delay_series as _ads
     from backend.app.services.detection.near_miss_detector import detect_for_vehicle as _det
+    from backend.tests.conftest import add_delay_series as _ads
     veh2 = Vehicle(agency_id=seed["agency"].id, external_vehicle_id="V2")
     db.add(veh2)
     db.commit()
@@ -74,8 +75,9 @@ def test_recommend_handoff_and_explain(db, seed):
 
 def test_sandbox_api(db, seed):
     from fastapi.testclient import TestClient
-    from backend.app.main import app
+
     from backend.app.api.deps import get_db
+    from backend.app.main import app
     nm = _nm(db, seed)
     client = TestClient(app)
     app.dependency_overrides[get_db] = lambda: db

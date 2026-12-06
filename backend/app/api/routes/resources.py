@@ -1,13 +1,25 @@
 """Resource routers: full-row reads (contract needs fields, not just IDs)."""
 from __future__ import annotations
+
 from datetime import date, datetime
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
+
 from backend.app.api.deps import get_db
-from backend.app.repositories import (AgencyRepository, RouteRepository, StopRepository, VehicleRepository,
-                                      EventRepository, NearMissRepository, PatternRepository,
-                                      InvestigationRepository, RecommendationRepository,
-                                      InterventionRepository, VerificationRepository)
+from backend.app.repositories import (
+    AgencyRepository,
+    EventRepository,
+    InterventionRepository,
+    InvestigationRepository,
+    NearMissRepository,
+    PatternRepository,
+    RecommendationRepository,
+    RouteRepository,
+    StopRepository,
+    VehicleRepository,
+    VerificationRepository,
+)
 
 router = APIRouter()
 _SKIP = {"raw_payload", "normalized_payload", "metadata", "meta", "payload", "execution_result",
@@ -18,9 +30,7 @@ def serialize(obj) -> dict:
     out = {}
     for attr in obj.__mapper__.column_attrs:
         v = getattr(obj, attr.key)
-        if isinstance(v, datetime):
-            v = v.isoformat()
-        elif isinstance(v, date):
+        if isinstance(v, (datetime, date)):
             v = v.isoformat()
         out[attr.key] = v
     return out

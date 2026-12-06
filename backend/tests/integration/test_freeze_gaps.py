@@ -1,6 +1,7 @@
 """Pre-frontend freeze gap tests: cancellation/failure exclusion, sustained delay,
 short series, pattern idempotency, directional verification outcomes."""
 from datetime import datetime, timedelta, timezone
+
 from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.vehicle import Vehicle
 from backend.app.services.detection.near_miss_detector import detect_for_vehicle
@@ -54,9 +55,9 @@ def _seed_window(db, seed, vehicle, delays, center):
 
 
 def test_verification_improved_and_worsened_reachable(db, seed):
-    from backend.app.services.recommendations.recommendation_service import create_recommendation
-    from backend.app.services.investigation.investigator import open_investigation
     from backend.app.services.interventions.intervention_service import request_intervention
+    from backend.app.services.investigation.investigator import open_investigation
+    from backend.app.services.recommendations.recommendation_service import create_recommendation
     for v in ("V1", "V2"):
         veh = db.query(Vehicle).filter_by(external_vehicle_id=v).first() or Vehicle(agency_id=seed["agency"].id, external_vehicle_id=v)
         db.add(veh)

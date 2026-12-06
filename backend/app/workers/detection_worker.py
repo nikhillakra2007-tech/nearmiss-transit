@@ -1,6 +1,8 @@
 """Detection loop: new events → vehicle state → near-miss (idempotent)."""
 from __future__ import annotations
+
 import asyncio
+
 from backend.app.core.config import settings
 from backend.app.core.logging import get_logger
 from backend.app.db.models.transit_event import TransitEvent

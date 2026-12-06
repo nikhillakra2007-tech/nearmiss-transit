@@ -1,11 +1,13 @@
 """Evidence builder: every conclusion points to stored rows."""
 from __future__ import annotations
+
 from sqlalchemy.orm import Session
+
 from backend.app.db.models.investigation import Evidence
 from backend.app.db.models.near_miss import NearMiss
 from backend.app.db.models.pattern import NearMissPattern
-from backend.app.db.models.transit_event import TransitEvent
 from backend.app.db.models.service_alert import ServiceAlert
+from backend.app.db.models.transit_event import TransitEvent
 
 
 def build_evidence(db: Session, investigation_id: str, pattern_id: str) -> list[Evidence]:

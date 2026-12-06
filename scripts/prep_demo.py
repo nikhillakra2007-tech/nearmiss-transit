@@ -5,11 +5,12 @@ Usage: DATABASE_URL=sqlite:///./demo.db python scripts/prep_demo.py"""
 import os
 import runpy
 import sys
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from backend.app.db import models  # noqa
 from backend.app.db.base import Base
 from backend.app.db.session import SessionLocal, engine
-from backend.app.db import models  # noqa
 
 
 def main() -> dict:
@@ -17,14 +18,13 @@ def main() -> dict:
     runpy.run_path(os.path.join(os.path.dirname(__file__), "seed_demo.py"),
                    run_name="__main__")
     from backend.app.db.models.agency import Agency
-    from backend.app.db.models.pattern import Pattern
     from backend.app.db.models.investigation import Investigation
     from backend.app.db.models.recommendation import Recommendation
     from backend.app.db.models.vehicle import Vehicle
-    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
-    from backend.app.services.patterns.pattern_detector import detect_patterns
-    from backend.app.services.investigation.investigator import open_investigation
     from backend.app.services.agent.orchestrator import investigate_with_agent
+    from backend.app.services.detection.near_miss_detector import detect_for_vehicle
+    from backend.app.services.investigation.investigator import open_investigation
+    from backend.app.services.patterns.pattern_detector import detect_patterns
     db = SessionLocal()
     ag = db.query(Agency).filter_by(external_id="demo-agency").one()
     nms = [detect_for_vehicle(db, v.id, ag.id) for v in db.query(Vehicle).all()]
